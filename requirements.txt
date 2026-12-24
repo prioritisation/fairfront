@@ -1,0 +1,9 @@
+numpy
+pandas>=2.2
+scikit-learn>=1.4        # the paper used 1.8.0
+scipy
+joblib
+matplotlib
+openpyxl
+python-calamine          # reads the .xls file of the credit card data
+fairlearn                # comparison with other methods; the paper used 0.15.0

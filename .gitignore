@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.pytest_cache/
+# downloaded by scripts/fetch_data.py
+data/
+# output of the experiments
+results/
+results_ablation/
+results_ablation_oob/
+results_fairlearn/
+posthoc/
+logs/

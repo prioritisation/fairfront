@@ -1,0 +1,38 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Front~1 against the full forest and against random subsets of the same size, on the tuned forest (accuracy objective, trees scored on training rows; the main analysis). Means over 150 train-test splits (5 seeds $\times$ 30). $k$: mean number of trees kept, out of 200. $\Delta$: selected forest minus the comparison, in absolute units, so a negative $\Delta$ means the selected forest is fairer. Acc.\ cost: full-forest accuracy minus selected-forest accuracy, in accuracy points. In bold: changes with $p<0.05$ in the corrected resampled $t$-test \citep{Nadeau2003InferenceError} after Holm correction over the 35 cells of this table ($^{*}$), and accuracy costs above one point (the non-inferiority margin). Full values: Table~S3 of the Supplementary Material.}
+\label{tab:primary}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Dataset & & Acc.\ diff. & Stat.\ parity & Equal opp. & Eq.\ odds & FPR diff. & Prec.\ diff. & NPV diff. \\
+\midrule
+COMPAS & $k$ & 7.7 & 12.7 & 10.3 & 9.7 & 8.7 & 6.2 & 5.5 \\
+ & $\Delta$ vs forest & -0.008 & -0.011 & -0.005 & -0.004 & -0.009 & -0.001 & -0.004 \\
+ & $\Delta$ vs random & -0.009 & -0.010 & -0.004 & -0.003 & -0.011 & -0.002 & -0.008 \\
+ & Acc.\ cost & 0.2 & 0.4 & 0.4 & 0.3 & 0.3 & 0.2 & 0.1 \\
+\midrule
+Adult & $k$ & 4.2 & 6.8 & 6.1 & 5.6 & 5.7 & 5.6 & 5.3 \\
+ & $\Delta$ vs forest & 0.000 & \textbf{-0.019}$^{*}$ & -0.024 & -0.017 & -0.009 & -0.001 & \textbf{-0.011}$^{*}$ \\
+ & $\Delta$ vs random & -0.002 & \textbf{-0.023}$^{*}$ & -0.034 & \textbf{-0.027}$^{*}$ & \textbf{-0.015}$^{*}$ & -0.012 & \textbf{-0.011}$^{*}$ \\
+ & Acc.\ cost & 0.8 & 0.4 & 0.4 & 0.5 & 0.4 & 0.5 & 0.6 \\
+\midrule
+HMDA & $k$ & 5.6 & 6.2 & 6.0 & 5.8 & 5.9 & 5.2 & 5.0 \\
+ & $\Delta$ vs forest & -0.005 & 0.000 & 0.003 & 0.003 & 0.002 & -0.001 & 0.027 \\
+ & $\Delta$ vs random & -0.001 & 0.000 & 0.001 & -0.001 & -0.001 & -0.001 & 0.000 \\
+ & Acc.\ cost & \textbf{1.9} & \textbf{1.8} & \textbf{1.9} & \textbf{1.8} & \textbf{1.8} & \textbf{2.0} & \textbf{2.1} \\
+\midrule
+LSAC & $k$ & 3.5 & 7.6 & 6.3 & 8.3 & 8.3 & 4.9 & 4.4 \\
+ & $\Delta$ vs forest & 0.013 & \textbf{-0.078}$^{*}$ & -0.040 & \textbf{-0.137}$^{*}$ & \textbf{-0.137}$^{*}$ & -0.012 & 0.024 \\
+ & $\Delta$ vs random & -0.006 & \textbf{-0.076}$^{*}$ & \textbf{-0.051}$^{*}$ & \textbf{-0.104}$^{*}$ & \textbf{-0.104}$^{*}$ & -0.024 & -0.014 \\
+ & Acc.\ cost & 0.5 & 0.2 & 0.3 & 0.3 & 0.3 & 0.3 & 0.3 \\
+\midrule
+TCRED & $k$ & 7.5 & 8.4 & 5.9 & 7.2 & 7.9 & 5.5 & 7.6 \\
+ & $\Delta$ vs forest & 0.000 & -0.004 & -0.002 & -0.003 & -0.001 & 0.002 & -0.001 \\
+ & $\Delta$ vs random & -0.001 & -0.004 & -0.002 & -0.004 & -0.001 & 0.001 & -0.002 \\
+ & Acc.\ cost & 0.1 & 0.1 & 0.1 & 0.1 & 0.2 & 0.1 & 0.2 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,68 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{The reductions approach of Agarwal et al. (2018), \texttt{fairlearn} exponentiated gradient, against the set of forests that one FairFront run offers for the same measure, on the same tuned forest and splits (accuracy objective, means over 150 splits; exploratory). Det.: deterministic version (positive when the probability of a positive is at least 0.5); Rand.: the randomised model that the method returns. Constraint bound 0.01 (the \texttt{fairlearn} default), at most 50 iterations. Fitted: forests fitted by the reductions approach for one model. Set: distinct forests in FairFront's set (Fronts~1, 1--2 and 1--3, Top~10\%, 30\% and 50\%; the full forest is not counted), from one run with no further fitting. Acc.\ and viol.: accuracy and targeted violation of the full forest and of the reductions model. Dominated: share of splits where a forest in the set is strictly better than the reductions model (at least as accurate and as fair, and better on one); Fairer: share where the reductions model is fairer than every forest in the set; Between: the rest. Red.\ $>$ full: share of splits where the reductions model strictly dominates the full forest.}
+\label{tab:fairlearn}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lllrrrrrrrrrr}
+\toprule
+Dataset & Fairness measure & Version & Fitted & Set & Full acc. & Full viol. & Red.\ acc. & Red.\ viol. & Dominated & Fairer & Between & Red.\ $>$ full \\
+\midrule
+COMPAS & Accuracy diff. & Det. & 9.8 & 4.9 & 0.740 & 0.046 & 0.737 & 0.034 & 0.41 & 0.44 & 0.15 & 0.25 \\
+ &  & Rand. & 9.8 & 4.9 & 0.740 & 0.046 & 0.737 & 0.035 & 0.41 & 0.39 & 0.20 & 0.25 \\
+ & Statistical parity & Det. & 13.1 & 5.4 & 0.740 & 0.235 & 0.633 & 0.080 & 0.00 & 1.00 & 0.00 & 0.00 \\
+ &  & Rand. & 13.1 & 5.4 & 0.740 & 0.235 & 0.631 & 0.075 & 0.00 & 1.00 & 0.00 & 0.00 \\
+ & Equal opportunity & Det. & 13.4 & 5.3 & 0.740 & 0.142 & 0.709 & 0.088 & 0.19 & 0.81 & 0.00 & 0.00 \\
+ &  & Rand. & 13.4 & 5.3 & 0.740 & 0.142 & 0.707 & 0.083 & 0.06 & 0.94 & 0.00 & 0.00 \\
+ & Equalised odds & Det. & 19.1 & 5.2 & 0.740 & 0.147 & 0.691 & 0.097 & 0.15 & 0.85 & 0.00 & 0.00 \\
+ &  & Rand. & 19.1 & 5.2 & 0.740 & 0.147 & 0.686 & 0.088 & 0.05 & 0.95 & 0.00 & 0.00 \\
+ & FPR diff. & Det. & 11.9 & 5.3 & 0.740 & 0.103 & 0.715 & 0.052 & 0.11 & 0.89 & 0.01 & 0.03 \\
+ &  & Rand. & 11.9 & 5.3 & 0.740 & 0.103 & 0.714 & 0.053 & 0.04 & 0.96 & 0.00 & 0.00 \\
+\midrule
+Adult & Accuracy diff. & Det. & 10.7 & 5.9 & 0.858 & 0.107 & 0.857 & 0.104 & 0.43 & 0.43 & 0.14 & 0.23 \\
+ &  & Rand. & 10.7 & 5.9 & 0.858 & 0.107 & 0.836 & 0.045 & 0.00 & 1.00 & 0.00 & 0.00 \\
+ & Statistical parity & Det. & 11.6 & 5.9 & 0.858 & 0.159 & 0.845 & 0.033 & 0.00 & 1.00 & 0.00 & 0.00 \\
+ &  & Rand. & 11.6 & 5.9 & 0.858 & 0.159 & 0.842 & 0.019 & 0.00 & 1.00 & 0.00 & 0.00 \\
+ & Equal opportunity & Det. & 11.5 & 5.9 & 0.858 & 0.057 & 0.858 & 0.045 & 0.51 & 0.17 & 0.33 & 0.40 \\
+ &  & Rand. & 11.5 & 5.9 & 0.858 & 0.057 & 0.858 & 0.038 & 0.55 & 0.16 & 0.29 & 0.46 \\
+ & Equalised odds & Det. & 12.1 & 5.9 & 0.858 & 0.069 & 0.857 & 0.062 & 0.59 & 0.13 & 0.27 & 0.33 \\
+ &  & Rand. & 12.1 & 5.9 & 0.858 & 0.069 & 0.853 & 0.036 & 0.21 & 0.79 & 0.00 & 0.00 \\
+ & FPR diff. & Det. & 9.5 & 5.9 & 0.858 & 0.054 & 0.857 & 0.040 & 0.46 & 0.29 & 0.25 & 0.41 \\
+ &  & Rand. & 9.5 & 5.9 & 0.858 & 0.054 & 0.855 & 0.024 & 0.00 & 1.00 & 0.00 & 0.03 \\
+\midrule
+HMDA & Accuracy diff. & Det. & 4.2 & 5.8 & 0.871 & 0.037 & 0.871 & 0.037 & 0.47 & 0.09 & 0.43 & 0.17 \\
+ &  & Rand. & 4.2 & 5.8 & 0.871 & 0.037 & 0.871 & 0.038 & 0.51 & 0.09 & 0.39 & 0.15 \\
+ & Statistical parity & Det. & 5.2 & 5.9 & 0.871 & 0.049 & 0.866 & 0.039 & 0.29 & 0.39 & 0.33 & 0.15 \\
+ &  & Rand. & 5.2 & 5.9 & 0.871 & 0.049 & 0.864 & 0.038 & 0.15 & 0.73 & 0.12 & 0.01 \\
+ & Equal opportunity & Det. & 2.9 & 5.9 & 0.871 & 0.006 & 0.871 & 0.006 & 0.34 & 0.16 & 0.50 & 0.27 \\
+ &  & Rand. & 2.9 & 5.9 & 0.871 & 0.006 & 0.871 & 0.006 & 0.33 & 0.17 & 0.50 & 0.24 \\
+ & Equalised odds & Det. & 3.4 & 5.9 & 0.871 & 0.024 & 0.871 & 0.024 & 0.34 & 0.19 & 0.47 & 0.07 \\
+ &  & Rand. & 3.4 & 5.9 & 0.871 & 0.024 & 0.871 & 0.024 & 0.35 & 0.20 & 0.45 & 0.12 \\
+ & FPR diff. & Det. & 3.4 & 5.9 & 0.871 & 0.023 & 0.871 & 0.023 & 0.39 & 0.15 & 0.46 & 0.22 \\
+ &  & Rand. & 3.4 & 5.9 & 0.871 & 0.023 & 0.871 & 0.022 & 0.41 & 0.15 & 0.45 & 0.25 \\
+\midrule
+LSAC & Accuracy diff. & Det. & 8.0 & 5.9 & 0.908 & 0.222 & 0.889 & 0.203 & 0.44 & 0.43 & 0.13 & 0.35 \\
+ &  & Rand. & 8.0 & 5.9 & 0.908 & 0.222 & 0.850 & 0.159 & 0.19 & 0.75 & 0.06 & 0.11 \\
+ & Statistical parity & Det. & 5.8 & 6.0 & 0.908 & 0.284 & 0.901 & 0.014 & 0.00 & 1.00 & 0.00 & 0.00 \\
+ &  & Rand. & 5.8 & 6.0 & 0.908 & 0.284 & 0.901 & 0.015 & 0.00 & 1.00 & 0.00 & 0.00 \\
+ & Equal opportunity & Det. & 6.3 & 5.9 & 0.908 & 0.168 & 0.904 & 0.037 & 0.02 & 0.95 & 0.03 & 0.11 \\
+ &  & Rand. & 6.3 & 5.9 & 0.908 & 0.168 & 0.904 & 0.046 & 0.03 & 0.97 & 0.00 & 0.09 \\
+ & Equalised odds & Det. & 8.2 & 5.9 & 0.908 & 0.419 & 0.901 & 0.085 & 0.00 & 1.00 & 0.00 & 0.06 \\
+ &  & Rand. & 8.2 & 5.9 & 0.908 & 0.419 & 0.901 & 0.052 & 0.00 & 1.00 & 0.00 & 0.01 \\
+ & FPR diff. & Det. & 6.5 & 5.9 & 0.908 & 0.419 & 0.903 & 0.064 & 0.01 & 0.97 & 0.02 & 0.05 \\
+ &  & Rand. & 6.5 & 5.9 & 0.908 & 0.419 & 0.903 & 0.060 & 0.00 & 1.00 & 0.00 & 0.04 \\
+\midrule
+TCRED & Accuracy diff. & Det. & 6.9 & 5.7 & 0.820 & 0.026 & 0.819 & 0.026 & 0.65 & 0.18 & 0.17 & 0.15 \\
+ &  & Rand. & 6.9 & 5.7 & 0.820 & 0.026 & 0.819 & 0.026 & 0.68 & 0.20 & 0.12 & 0.07 \\
+ & Statistical parity & Det. & 8.1 & 5.9 & 0.820 & 0.023 & 0.820 & 0.020 & 0.52 & 0.16 & 0.32 & 0.29 \\
+ &  & Rand. & 8.1 & 5.9 & 0.820 & 0.023 & 0.820 & 0.020 & 0.53 & 0.17 & 0.30 & 0.26 \\
+ & Equal opportunity & Det. & 7.1 & 5.8 & 0.820 & 0.024 & 0.821 & 0.023 & 0.45 & 0.21 & 0.34 & 0.29 \\
+ &  & Rand. & 7.1 & 5.8 & 0.820 & 0.024 & 0.820 & 0.023 & 0.45 & 0.20 & 0.35 & 0.29 \\
+ & Equalised odds & Det. & 6.7 & 5.8 & 0.820 & 0.026 & 0.820 & 0.025 & 0.52 & 0.16 & 0.32 & 0.27 \\
+ &  & Rand. & 6.7 & 5.8 & 0.820 & 0.026 & 0.820 & 0.025 & 0.51 & 0.17 & 0.32 & 0.26 \\
+ & FPR diff. & Det. & 4.3 & 5.8 & 0.820 & 0.011 & 0.820 & 0.011 & 0.49 & 0.16 & 0.35 & 0.28 \\
+ &  & Rand. & 4.3 & 5.8 & 0.820 & 0.011 & 0.820 & 0.011 & 0.49 & 0.16 & 0.35 & 0.28 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,31 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Front Strategy with one, two and three fronts on the tuned forest (accuracy objective, trees scored on training rows, 150 splits). Each row averages the 7 fairness metrics, with selection done separately for each metric. $k$: mean number of trees kept out of 200. Acc.\ cost: full-forest accuracy minus ensemble accuracy, in accuracy points. $\Delta$ viol.: mean change in violation against the full forest (negative is fairer). Lower / higher: number of the 7 metrics with a significantly lower / higher violation than the full forest ($p<0.05$, corrected resampled $t$-test, Holm correction over the 35 cells of each row group).}
+\label{tab:fronts}
+\begin{tabular}{llrrrrr}
+\toprule
+Dataset & Selection & $k$ & Acc.\ cost & $\Delta$ viol. & Lower & Higher \\
+\midrule
+COMPAS & Front 1 & 8.7 & 0.27 & -0.0059 & 0 & 0 \\
+ & Fronts 1--2 & 19.0 & 0.14 & -0.0045 & 0 & 0 \\
+ & Fronts 1--3 & 30.0 & 0.10 & -0.0036 & 0 & 0 \\
+\midrule
+Adult & Front 1 & 5.6 & 0.50 & -0.0114 & 2 & 0 \\
+ & Fronts 1--2 & 12.9 & 0.12 & -0.0125 & 3 & 0 \\
+ & Fronts 1--3 & 21.2 & 0.04 & -0.0124 & 3 & 0 \\
+\midrule
+HMDA & Front 1 & 5.7 & 1.92 & 0.0040 & 0 & 0 \\
+ & Fronts 1--2 & 13.3 & 0.59 & 0.0013 & 0 & 0 \\
+ & Fronts 1--3 & 22.2 & 0.29 & 0.0008 & 0 & 0 \\
+\midrule
+LSAC & Front 1 & 6.2 & 0.32 & -0.0524 & 3 & 0 \\
+ & Fronts 1--2 & 14.3 & 0.13 & -0.0498 & 4 & 0 \\
+ & Fronts 1--3 & 23.4 & 0.08 & -0.0448 & 4 & 0 \\
+\midrule
+TCRED & Front 1 & 7.2 & 0.14 & -0.0013 & 0 & 0 \\
+ & Fronts 1--2 & 16.2 & 0.06 & -0.0013 & 0 & 0 \\
+ & Fronts 1--3 & 26.0 & 0.04 & -0.0014 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

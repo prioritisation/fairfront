@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "FairFront: Pareto selection of trees for fairness-aware random forests"
+message: "If you use this code, please cite the paper."
+type: software
+authors:
+  - family-names: Pelegrina
+    given-names: Guilherme Dean
+    affiliation: "Mackenzie Presbyterian University"
+  - family-names: Abel
+    given-names: Edward
+    affiliation: "University of Southern Denmark"
+  - family-names: Siraj
+    given-names: Sajid
+    affiliation: "University of Leeds"
+repository-code: "https://github.com/prioritisation/fairfront"
+preferred-citation:
+  type: unpublished
+  title: "Post-hoc Pareto selection of trees for fairness-aware random forests"
+  authors:
+    - family-names: Pelegrina
+      given-names: Guilherme Dean
+    - family-names: Abel
+      given-names: Edward
+    - family-names: Siraj
+      given-names: Sajid
