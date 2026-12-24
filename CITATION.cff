@@ -12,6 +12,7 @@ authors:
   - family-names: Siraj
     given-names: Sajid
     affiliation: "University of Leeds"
+license: MIT
 repository-code: "https://github.com/prioritisation/fairfront"
 preferred-citation:
   type: unpublished

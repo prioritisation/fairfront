@@ -85,6 +85,7 @@ results_experiments/  stored runs behind the illustrative figure and the timing 
 tests/                checks of the measures, the seeding and the selection
 ```
 
-## Licence
+## Licence and citation
 
-No licence has been chosen yet. Until one is added, please contact the authors before reusing the code.
+The code is under the [MIT licence](LICENSE). The datasets are not covered by it; each stays under the terms of its own source.
+If you use the code in your research, please cite the paper (see `CITATION.cff`).
