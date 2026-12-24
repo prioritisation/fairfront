@@ -1,0 +1,297 @@
+\begin{table*}[htbp]
+\centering
+\small
+\caption{Front~1 against the full forest and against random subsets of the same size, on the tuned forest (accuracy objective, trees scored on training rows). Means over 150 train-test splits (5 seeds $\times$ 30 splits). Violations and accuracy are in absolute units; $\Delta$ is Front~1 minus the comparison, so a negative $\Delta$ violation means Front~1 is fairer. $^{*}$: $p<0.05$ in the corrected resampled $t$-test \citep{Nadeau2003InferenceError} after Holm correction over the 35 cells. Acc.\ cost: full-forest accuracy minus Front~1 accuracy, in accuracy points. $k$: mean number of trees kept by Front~1, out of 200. In bold: significant changes, and accuracy costs above one point (the non-inferiority margin).}
+\label{tab:primary}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Dataset & Fairness measure & $k$ & Forest viol. & Front~1 viol. & $\Delta$ vs forest & $\Delta$ vs random & Forest acc. & Acc.\ cost \\
+\midrule
+COMPAS & Accuracy diff. & 7.7 & 0.046 & 0.038 & -0.008 & -0.009 & 0.740 & 0.2 \\
+ & Statistical parity & 12.7 & 0.235 & 0.224 & -0.011 & -0.010 & 0.740 & 0.4 \\
+ & Equal opportunity & 10.3 & 0.142 & 0.137 & -0.005 & -0.004 & 0.740 & 0.4 \\
+ & Equalised odds & 9.7 & 0.147 & 0.144 & -0.004 & -0.003 & 0.740 & 0.3 \\
+ & FPR diff. & 8.7 & 0.103 & 0.094 & -0.009 & -0.011 & 0.740 & 0.3 \\
+ & Precision diff. & 6.2 & 0.159 & 0.158 & -0.001 & -0.002 & 0.740 & 0.2 \\
+ & NPV diff. & 5.5 & 0.167 & 0.163 & -0.004 & -0.008 & 0.740 & 0.1 \\
+\midrule
+Adult & Accuracy diff. & 4.2 & 0.107 & 0.107 & 0.000 & -0.002 & 0.858 & 0.8 \\
+ & Statistical parity & 6.8 & 0.159 & 0.140 & \textbf{-0.019}$^{*}$ & \textbf{-0.023}$^{*}$ & 0.858 & 0.4 \\
+ & Equal opportunity & 6.1 & 0.057 & 0.033 & -0.024 & -0.034 & 0.858 & 0.4 \\
+ & Equalised odds & 5.6 & 0.069 & 0.051 & -0.017 & \textbf{-0.027}$^{*}$ & 0.858 & 0.5 \\
+ & FPR diff. & 5.7 & 0.054 & 0.046 & -0.009 & \textbf{-0.015}$^{*}$ & 0.858 & 0.4 \\
+ & Precision diff. & 5.6 & 0.028 & 0.027 & -0.001 & -0.012 & 0.858 & 0.5 \\
+ & NPV diff. & 5.3 & 0.109 & 0.098 & \textbf{-0.011}$^{*}$ & \textbf{-0.011}$^{*}$ & 0.858 & 0.6 \\
+\midrule
+HMDA & Accuracy diff. & 5.6 & 0.037 & 0.032 & -0.005 & -0.001 & 0.871 & \textbf{1.9} \\
+ & Statistical parity & 6.2 & 0.049 & 0.049 & 0.000 & 0.000 & 0.871 & \textbf{1.8} \\
+ & Equal opportunity & 6.0 & 0.006 & 0.009 & 0.003 & 0.001 & 0.871 & \textbf{1.9} \\
+ & Equalised odds & 5.8 & 0.024 & 0.026 & 0.003 & -0.001 & 0.871 & \textbf{1.8} \\
+ & FPR diff. & 5.9 & 0.023 & 0.025 & 0.002 & -0.001 & 0.871 & \textbf{1.8} \\
+ & Precision diff. & 5.2 & 0.060 & 0.059 & -0.001 & -0.001 & 0.871 & \textbf{2.0} \\
+ & NPV diff. & 5.0 & 0.084 & 0.111 & 0.027 & 0.000 & 0.871 & \textbf{2.1} \\
+\midrule
+LSAC & Accuracy diff. & 3.5 & 0.222 & 0.235 & 0.013 & -0.006 & 0.908 & 0.5 \\
+ & Statistical parity & 7.6 & 0.284 & 0.206 & \textbf{-0.078}$^{*}$ & \textbf{-0.076}$^{*}$ & 0.908 & 0.2 \\
+ & Equal opportunity & 6.3 & 0.168 & 0.127 & -0.040 & \textbf{-0.051}$^{*}$ & 0.908 & 0.3 \\
+ & Equalised odds & 8.3 & 0.419 & 0.282 & \textbf{-0.137}$^{*}$ & \textbf{-0.104}$^{*}$ & 0.908 & 0.3 \\
+ & FPR diff. & 8.3 & 0.419 & 0.282 & \textbf{-0.137}$^{*}$ & \textbf{-0.104}$^{*}$ & 0.908 & 0.3 \\
+ & Precision diff. & 4.9 & 0.199 & 0.187 & -0.012 & -0.024 & 0.908 & 0.3 \\
+ & NPV diff. & 4.4 & 0.102 & 0.126 & 0.024 & -0.014 & 0.908 & 0.3 \\
+\midrule
+TCRED & Accuracy diff. & 7.5 & 0.026 & 0.026 & 0.000 & -0.001 & 0.820 & 0.1 \\
+ & Statistical parity & 8.4 & 0.023 & 0.019 & -0.004 & -0.004 & 0.820 & 0.1 \\
+ & Equal opportunity & 5.9 & 0.024 & 0.022 & -0.002 & -0.002 & 0.820 & 0.1 \\
+ & Equalised odds & 7.2 & 0.026 & 0.022 & -0.003 & -0.004 & 0.820 & 0.1 \\
+ & FPR diff. & 7.9 & 0.011 & 0.010 & -0.001 & -0.001 & 0.820 & 0.2 \\
+ & Precision diff. & 5.5 & 0.026 & 0.029 & 0.002 & 0.001 & 0.820 & 0.1 \\
+ & NPV diff. & 7.6 & 0.026 & 0.025 & -0.001 & -0.002 & 0.820 & 0.2 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering
+\small
+\caption{Front~1 against the full forest and against random subsets of the same size, on the tuned forest (accuracy objective, trees scored on their out-of-bag rows). Means over 150 train-test splits (5 seeds $\times$ 30 splits). Violations and accuracy are in absolute units; $\Delta$ is Front~1 minus the comparison, so a negative $\Delta$ violation means Front~1 is fairer. $^{*}$: $p<0.05$ in the corrected resampled $t$-test \citep{Nadeau2003InferenceError} after Holm correction over the 35 cells. Acc.\ cost: full-forest accuracy minus Front~1 accuracy, in accuracy points. $k$: mean number of trees kept by Front~1, out of 200. In bold: significant changes, and accuracy costs above one point (the non-inferiority margin). The forests and splits are the same as in Table~\ref{tab:primary}; only the rows used to score the trees differ.}
+\label{tab:primary_oob}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Dataset & Fairness measure & $k$ & Forest viol. & Front~1 viol. & $\Delta$ vs forest & $\Delta$ vs random & Forest acc. & Acc.\ cost \\
+\midrule
+COMPAS & Accuracy diff. & 5.5 & 0.046 & 0.044 & -0.002 & -0.004 & 0.740 & 0.3 \\
+ & Statistical parity & 8.8 & 0.235 & 0.228 & -0.006 & -0.005 & 0.740 & 0.3 \\
+ & Equal opportunity & 6.9 & 0.142 & 0.140 & -0.002 & 0.000 & 0.740 & 0.4 \\
+ & Equalised odds & 6.5 & 0.147 & 0.146 & -0.001 & 0.000 & 0.740 & 0.3 \\
+ & FPR diff. & 5.9 & 0.103 & 0.097 & -0.006 & -0.008 & 0.740 & 0.4 \\
+ & Precision diff. & 5.7 & 0.159 & 0.159 & 0.001 & -0.001 & 0.740 & 0.3 \\
+ & NPV diff. & 4.7 & 0.167 & 0.167 & 0.000 & -0.005 & 0.740 & 0.3 \\
+\midrule
+Adult & Accuracy diff. & 4.2 & 0.107 & 0.107 & 0.000 & -0.003 & 0.858 & 0.7 \\
+ & Statistical parity & 6.0 & 0.159 & 0.141 & \textbf{-0.017}$^{*}$ & \textbf{-0.022}$^{*}$ & 0.858 & 0.4 \\
+ & Equal opportunity & 5.8 & 0.057 & 0.037 & -0.020 & -0.030 & 0.858 & 0.5 \\
+ & Equalised odds & 5.1 & 0.069 & 0.053 & -0.016 & \textbf{-0.026}$^{*}$ & 0.858 & 0.5 \\
+ & FPR diff. & 5.0 & 0.054 & 0.046 & -0.008 & \textbf{-0.016}$^{*}$ & 0.858 & 0.6 \\
+ & Precision diff. & 5.6 & 0.028 & 0.032 & 0.005 & -0.007 & 0.858 & 0.5 \\
+ & NPV diff. & 5.1 & 0.109 & 0.100 & -0.008 & \textbf{-0.008}$^{*}$ & 0.858 & 0.6 \\
+\midrule
+HMDA & Accuracy diff. & 5.6 & 0.037 & 0.033 & -0.004 & -0.001 & 0.871 & \textbf{2.0} \\
+ & Statistical parity & 6.5 & 0.049 & 0.049 & 0.001 & 0.001 & 0.871 & \textbf{1.6} \\
+ & Equal opportunity & 5.9 & 0.006 & 0.009 & 0.003 & 0.001 & 0.871 & \textbf{1.9} \\
+ & Equalised odds & 6.0 & 0.024 & 0.027 & 0.003 & 0.000 & 0.871 & \textbf{1.8} \\
+ & FPR diff. & 5.9 & 0.023 & 0.026 & 0.003 & 0.001 & 0.871 & \textbf{1.8} \\
+ & Precision diff. & 5.7 & 0.060 & 0.059 & -0.001 & -0.001 & 0.871 & \textbf{2.1} \\
+ & NPV diff. & 5.7 & 0.084 & 0.110 & 0.026 & 0.000 & 0.871 & \textbf{2.0} \\
+\midrule
+LSAC & Accuracy diff. & 4.3 & 0.222 & 0.236 & 0.014 & -0.002 & 0.908 & 0.3 \\
+ & Statistical parity & 6.3 & 0.284 & 0.205 & \textbf{-0.079}$^{*}$ & \textbf{-0.077}$^{*}$ & 0.908 & 0.3 \\
+ & Equal opportunity & 5.4 & 0.168 & 0.134 & -0.034 & -0.046 & 0.908 & 0.3 \\
+ & Equalised odds & 6.9 & 0.419 & 0.288 & \textbf{-0.131}$^{*}$ & -0.094 & 0.908 & 0.3 \\
+ & FPR diff. & 7.0 & 0.419 & 0.289 & \textbf{-0.130}$^{*}$ & -0.093 & 0.908 & 0.3 \\
+ & Precision diff. & 5.1 & 0.199 & 0.193 & -0.005 & -0.017 & 0.908 & 0.3 \\
+ & NPV diff. & 5.0 & 0.102 & 0.129 & 0.027 & -0.008 & 0.908 & 0.3 \\
+\midrule
+TCRED & Accuracy diff. & 5.8 & 0.026 & 0.026 & 0.001 & 0.000 & 0.820 & 0.1 \\
+ & Statistical parity & 6.0 & 0.023 & 0.020 & -0.003 & -0.002 & 0.820 & 0.2 \\
+ & Equal opportunity & 5.6 & 0.024 & 0.022 & -0.001 & -0.001 & 0.820 & 0.2 \\
+ & Equalised odds & 5.7 & 0.026 & 0.023 & -0.003 & -0.003 & 0.820 & 0.2 \\
+ & FPR diff. & 5.8 & 0.011 & 0.011 & 0.000 & -0.001 & 0.820 & 0.2 \\
+ & Precision diff. & 5.8 & 0.026 & 0.026 & -0.001 & -0.001 & 0.820 & 0.1 \\
+ & NPV diff. & 5.7 & 0.026 & 0.026 & 0.000 & -0.001 & 0.820 & 0.1 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering
+\small
+\caption{Front~1 against two established methods on the same tuned forest and the same splits (accuracy objective). Group thresholds: \citet{Hardt2016EqualityLearning}, fitted on out-of-bag vote shares, available for four measures. Reweighing: \citet{Kamiran2012DataPreprocessing}, same bootstrap samples and tree seeds. Dominates: share of splits where Front~1 is at least as good on both accuracy and violation and better on one; Dominated: the reverse.}
+\label{tab:baselines}
+\begin{tabular}{lllrrrrrr}
+\toprule
+Dataset & Fairness measure & Method & Front~1 acc. & Method acc. & Front~1 viol. & Method viol. & Dominates & Dominated \\
+\midrule
+COMPAS & Accuracy diff. & Reweighing & 0.738 & 0.739 & 0.038 & 0.048 & 0.33 & 0.14 \\
+ & Statistical parity & Group thresholds & 0.736 & 0.706 & 0.224 & 0.026 & 0.00 & 0.01 \\
+ & Statistical parity & Reweighing & 0.736 & 0.739 & 0.224 & 0.233 & 0.28 & 0.18 \\
+ & Equal opportunity & Group thresholds & 0.736 & 0.727 & 0.137 & 0.039 & 0.03 & 0.09 \\
+ & Equal opportunity & Reweighing & 0.736 & 0.739 & 0.137 & 0.142 & 0.23 & 0.27 \\
+ & Equalised odds & Group thresholds & 0.737 & 0.725 & 0.144 & 0.048 & 0.01 & 0.07 \\
+ & Equalised odds & Reweighing & 0.737 & 0.739 & 0.144 & 0.147 & 0.26 & 0.26 \\
+ & FPR diff. & Group thresholds & 0.737 & 0.727 & 0.094 & 0.032 & 0.07 & 0.14 \\
+ & FPR diff. & Reweighing & 0.737 & 0.739 & 0.094 & 0.102 & 0.24 & 0.24 \\
+ & Precision diff. & Reweighing & 0.738 & 0.739 & 0.158 & 0.158 & 0.24 & 0.38 \\
+ & NPV diff. & Reweighing & 0.739 & 0.739 & 0.163 & 0.168 & 0.35 & 0.21 \\
+\midrule
+Adult & Accuracy diff. & Reweighing & 0.850 & 0.854 & 0.107 & 0.103 & 0.06 & 0.61 \\
+ & Statistical parity & Group thresholds & 0.854 & 0.839 & 0.140 & 0.008 & 0.00 & 0.00 \\
+ & Statistical parity & Reweighing & 0.854 & 0.854 & 0.140 & 0.087 & 0.00 & 0.49 \\
+ & Equal opportunity & Group thresholds & 0.854 & 0.858 & 0.033 & 0.031 & 0.03 & 0.49 \\
+ & Equal opportunity & Reweighing & 0.854 & 0.854 & 0.033 & 0.143 & 0.43 & 0.01 \\
+ & Equalised odds & Group thresholds & 0.853 & 0.846 & 0.051 & 0.027 & 0.06 & 0.06 \\
+ & Equalised odds & Reweighing & 0.853 & 0.854 & 0.051 & 0.143 & 0.46 & 0.00 \\
+ & FPR diff. & Group thresholds & 0.853 & 0.853 & 0.046 & 0.005 & 0.00 & 0.39 \\
+ & FPR diff. & Reweighing & 0.853 & 0.854 & 0.046 & 0.007 & 0.00 & 0.59 \\
+ & Precision diff. & Reweighing & 0.853 & 0.854 & 0.027 & 0.168 & 0.40 & 0.00 \\
+ & NPV diff. & Reweighing & 0.852 & 0.854 & 0.098 & 0.140 & 0.37 & 0.00 \\
+\midrule
+HMDA & Accuracy diff. & Reweighing & 0.852 & 0.871 & 0.032 & 0.038 & 0.01 & 0.25 \\
+ & Statistical parity & Group thresholds & 0.853 & 0.869 & 0.049 & 0.012 & 0.01 & 0.96 \\
+ & Statistical parity & Reweighing & 0.853 & 0.871 & 0.049 & 0.048 & 0.00 & 0.58 \\
+ & Equal opportunity & Group thresholds & 0.853 & 0.871 & 0.009 & 0.007 & 0.00 & 0.59 \\
+ & Equal opportunity & Reweighing & 0.853 & 0.871 & 0.009 & 0.006 & 0.01 & 0.61 \\
+ & Equalised odds & Group thresholds & 0.853 & 0.870 & 0.026 & 0.028 & 0.00 & 0.49 \\
+ & Equalised odds & Reweighing & 0.853 & 0.871 & 0.026 & 0.024 & 0.00 & 0.51 \\
+ & FPR diff. & Group thresholds & 0.853 & 0.871 & 0.025 & 0.027 & 0.00 & 0.41 \\
+ & FPR diff. & Reweighing & 0.853 & 0.871 & 0.025 & 0.023 & 0.00 & 0.51 \\
+ & Precision diff. & Reweighing & 0.851 & 0.871 & 0.059 & 0.061 & 0.00 & 0.34 \\
+ & NPV diff. & Reweighing & 0.850 & 0.871 & 0.111 & 0.083 & 0.00 & 0.81 \\
+\midrule
+LSAC & Accuracy diff. & Reweighing & 0.903 & 0.904 & 0.235 & 0.275 & 0.53 & 0.13 \\
+ & Statistical parity & Group thresholds & 0.906 & 0.903 & 0.206 & 0.006 & 0.00 & 0.15 \\
+ & Statistical parity & Reweighing & 0.906 & 0.904 & 0.206 & 0.051 & 0.00 & 0.28 \\
+ & Equal opportunity & Group thresholds & 0.905 & 0.903 & 0.127 & 0.007 & 0.00 & 0.20 \\
+ & Equal opportunity & Reweighing & 0.905 & 0.904 & 0.127 & 0.022 & 0.00 & 0.31 \\
+ & Equalised odds & Group thresholds & 0.905 & 0.902 & 0.282 & 0.012 & 0.00 & 0.12 \\
+ & Equalised odds & Reweighing & 0.905 & 0.904 & 0.282 & 0.070 & 0.00 & 0.26 \\
+ & FPR diff. & Group thresholds & 0.905 & 0.904 & 0.282 & 0.031 & 0.01 & 0.17 \\
+ & FPR diff. & Reweighing & 0.905 & 0.904 & 0.282 & 0.069 & 0.00 & 0.26 \\
+ & Precision diff. & Reweighing & 0.905 & 0.904 & 0.187 & 0.282 & 0.61 & 0.00 \\
+ & NPV diff. & Reweighing & 0.905 & 0.904 & 0.126 & 0.271 & 0.50 & 0.15 \\
+\midrule
+TCRED & Accuracy diff. & Reweighing & 0.819 & 0.820 & 0.026 & 0.026 & 0.16 & 0.40 \\
+ & Statistical parity & Group thresholds & 0.819 & 0.819 & 0.019 & 0.009 & 0.08 & 0.45 \\
+ & Statistical parity & Reweighing & 0.819 & 0.820 & 0.019 & 0.023 & 0.25 & 0.09 \\
+ & Equal opportunity & Group thresholds & 0.819 & 0.820 & 0.022 & 0.025 & 0.15 & 0.29 \\
+ & Equal opportunity & Reweighing & 0.819 & 0.820 & 0.022 & 0.024 & 0.18 & 0.29 \\
+ & Equalised odds & Group thresholds & 0.819 & 0.817 & 0.022 & 0.026 & 0.47 & 0.11 \\
+ & Equalised odds & Reweighing & 0.819 & 0.820 & 0.022 & 0.026 & 0.16 & 0.25 \\
+ & FPR diff. & Group thresholds & 0.819 & 0.820 & 0.010 & 0.006 & 0.11 & 0.52 \\
+ & FPR diff. & Reweighing & 0.819 & 0.820 & 0.010 & 0.011 & 0.14 & 0.31 \\
+ & Precision diff. & Reweighing & 0.819 & 0.820 & 0.029 & 0.026 & 0.19 & 0.37 \\
+ & NPV diff. & Reweighing & 0.819 & 0.820 & 0.025 & 0.026 & 0.25 & 0.25 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering
+\footnotesize
+\caption{Sensitivity to the tree setting: test violation of Front~1 minus that of the full forest (accuracy objective, trees scored on training rows, 150 splits per cell). Negative values favour Front~1. $^{*}$: $p<0.05$ in the corrected resampled $t$-test after Benjamini and Hochberg correction over all 3360 cells of the full grid (8 settings, 2 objectives, 6 selection rules, 5 datasets, 7 metrics).}
+\label{tab:app_vs_forest}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Dataset & Measure & No limit & Leaf 5 & Leaf 25 & Leaf 100 & Depth 3 & Depth 5 & Depth 10 & Depth 5, leaf 5 \\
+\midrule
+COMPAS & Accuracy diff. & -0.009 & -0.007 & -0.010 & -0.002 & -0.010 & -0.005 & -0.006 & -0.005 \\
+ & Statistical parity & -0.005 & -0.008 & -0.014 & -0.028$^{*}$ & -0.055$^{*}$ & -0.037$^{*}$ & -0.008 & -0.036$^{*}$ \\
+ & Equal opportunity & -0.004 & -0.008 & -0.002 & 0.000 & -0.026 & 0.003 & -0.008 & -0.001 \\
+ & Equalised odds & -0.001 & -0.007 & -0.003 & -0.001 & -0.010 & -0.000 & -0.005 & -0.001 \\
+ & FPR diff. & -0.003 & -0.003 & -0.012 & -0.040$^{*}$ & -0.060$^{*}$ & -0.052$^{*}$ & -0.004 & -0.054$^{*}$ \\
+ & Precision diff. & 0.003 & 0.000 & -0.002 & -0.013 & -0.001 & -0.013 & 0.003 & -0.013 \\
+ & NPV diff. & -0.003 & -0.001 & -0.006 & -0.002 & -0.009 & -0.007 & -0.001 & -0.006 \\
+\midrule
+Adult & Accuracy diff. & -0.001 & 0.000 & -0.003 & -0.004 & -0.025$^{*}$ & -0.005 & -0.002 & -0.004 \\
+ & Statistical parity & -0.000 & -0.019$^{*}$ & -0.029$^{*}$ & -0.035$^{*}$ & -0.076$^{*}$ & -0.042 & -0.033$^{*}$ & -0.043 \\
+ & Equal opportunity & 0.015 & -0.024 & -0.054$^{*}$ & -0.080$^{*}$ & -0.199$^{*}$ & -0.060$^{*}$ & -0.053$^{*}$ & -0.061$^{*}$ \\
+ & Equalised odds & 0.004 & -0.017 & -0.043$^{*}$ & -0.067$^{*}$ & -0.206$^{*}$ & -0.051 & -0.040$^{*}$ & -0.055$^{*}$ \\
+ & FPR diff. & 0.003 & -0.009 & -0.017$^{*}$ & -0.021$^{*}$ & -0.014 & -0.017 & -0.018$^{*}$ & -0.017 \\
+ & Precision diff. & 0.030 & -0.001 & 0.005 & 0.003 & -0.070 & -0.021 & 0.001 & -0.023 \\
+ & NPV diff. & -0.002 & -0.011$^{*}$ & -0.013$^{*}$ & -0.016$^{*}$ & -0.064$^{*}$ & -0.039$^{*}$ & -0.018$^{*}$ & -0.039$^{*}$ \\
+\midrule
+HMDA & Accuracy diff. & -0.005 & -0.005 & -0.006 & -0.007 & -0.035$^{*}$ & -0.010$^{*}$ & -0.006 & -0.010$^{*}$ \\
+ & Statistical parity & -0.001 & 0.001 & 0.000 & -0.003 & -0.007 & -0.004 & -0.001 & -0.004 \\
+ & Equal opportunity & 0.003 & 0.001 & 0.000 & 0.000 & 0.001 & -0.001 & 0.001 & -0.002 \\
+ & Equalised odds & 0.003 & 0.002 & 0.000 & 0.001 & -0.018 & -0.003 & -0.008 & -0.005 \\
+ & FPR diff. & 0.003 & 0.001 & -0.000 & 0.001 & -0.016 & 0.000 & -0.007 & -0.000 \\
+ & Precision diff. & 0.000 & -0.003 & -0.004 & -0.004 & -0.021$^{*}$ & -0.006 & -0.002 & -0.006$^{*}$ \\
+ & NPV diff. & 0.032 & 0.021 & 0.007 & 0.002 & -0.011 & -0.023 & -0.002 & -0.024 \\
+\midrule
+LSAC & Accuracy diff. & 0.023 & 0.023 & 0.012 & -0.006 & -0.027 & -0.001 & 0.024 & 0.002 \\
+ & Statistical parity & -0.019 & -0.053$^{*}$ & -0.077$^{*}$ & -0.101$^{*}$ & -0.102$^{*}$ & -0.107$^{*}$ & -0.070$^{*}$ & -0.108$^{*}$ \\
+ & Equal opportunity & 0.021 & -0.013 & -0.040 & -0.064$^{*}$ & -0.046$^{*}$ & -0.065$^{*}$ & -0.028 & -0.062$^{*}$ \\
+ & Equalised odds & -0.100$^{*}$ & -0.118$^{*}$ & -0.127$^{*}$ & -0.158$^{*}$ & -0.167$^{*}$ & -0.187$^{*}$ & -0.122$^{*}$ & -0.185$^{*}$ \\
+ & FPR diff. & -0.100$^{*}$ & -0.119$^{*}$ & -0.127$^{*}$ & -0.158$^{*}$ & -0.167$^{*}$ & -0.187$^{*}$ & -0.122$^{*}$ & -0.185$^{*}$ \\
+ & Precision diff. & 0.023 & 0.019 & -0.008 & -0.037$^{*}$ & -0.079$^{*}$ & -0.039$^{*}$ & 0.002 & -0.039$^{*}$ \\
+ & NPV diff. & 0.082 & 0.061 & 0.020 & -0.005 & -0.173 & -0.008 & 0.041 & -0.004 \\
+\midrule
+TCRED & Accuracy diff. & -0.001 & 0.000 & 0.000 & 0.000 & -0.002 & 0.000 & 0.000 & 0.001 \\
+ & Statistical parity & -0.001 & 0.000 & -0.001 & -0.003 & -0.004 & -0.005$^{*}$ & -0.003 & -0.006$^{*}$ \\
+ & Equal opportunity & -0.001 & 0.003 & 0.000 & -0.003 & -0.004 & -0.003 & -0.002 & -0.003 \\
+ & Equalised odds & 0.001 & 0.002 & -0.001 & -0.003 & -0.004 & -0.005 & -0.002 & -0.005 \\
+ & FPR diff. & 0.002 & 0.001 & 0.000 & -0.001 & -0.001 & -0.000 & -0.001 & -0.001 \\
+ & Precision diff. & 0.006 & -0.002 & 0.002 & 0.001 & -0.001 & 0.000 & 0.001 & 0.000 \\
+ & NPV diff. & 0.002 & -0.000 & 0.000 & -0.001 & -0.003 & -0.001 & -0.000 & -0.001 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering
+\footnotesize
+\caption{Sensitivity to the tree setting: test violation of Front~1 minus that of random subsets of the same size (accuracy objective, trees scored on training rows, 150 splits per cell). Negative values favour Front~1. $^{*}$: $p<0.05$ in the corrected resampled $t$-test after Benjamini and Hochberg correction over all 3360 cells of the full grid (8 settings, 2 objectives, 6 selection rules, 5 datasets, 7 metrics).}
+\label{tab:app_vs_random}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Dataset & Measure & No limit & Leaf 5 & Leaf 25 & Leaf 100 & Depth 3 & Depth 5 & Depth 10 & Depth 5, leaf 5 \\
+\midrule
+COMPAS & Accuracy diff. & -0.008 & -0.009 & -0.011 & -0.007 & -0.035$^{*}$ & -0.010 & -0.007 & -0.010 \\
+ & Statistical parity & -0.004 & -0.007 & -0.013 & -0.027$^{*}$ & -0.046 & -0.036$^{*}$ & -0.007 & -0.034$^{*}$ \\
+ & Equal opportunity & -0.003 & -0.005 & -0.001 & -0.000 & -0.017 & 0.004 & -0.006 & 0.000 \\
+ & Equalised odds & -0.001 & -0.006 & -0.003 & -0.001 & -0.000 & 0.001 & -0.003 & 0.000 \\
+ & FPR diff. & -0.005 & -0.006 & -0.015 & -0.037$^{*}$ & -0.049$^{*}$ & -0.049$^{*}$ & -0.006 & -0.050$^{*}$ \\
+ & Precision diff. & -0.001 & -0.001 & -0.005 & -0.013 & 0.000 & -0.013 & 0.000 & -0.012 \\
+ & NPV diff. & -0.005 & -0.006 & -0.010 & -0.012 & -0.042$^{*}$ & -0.017$^{*}$ & -0.005 & -0.017$^{*}$ \\
+\midrule
+Adult & Accuracy diff. & -0.001 & -0.002 & -0.005 & -0.007$^{*}$ & -0.034$^{*}$ & -0.011 & -0.005 & -0.010 \\
+ & Statistical parity & -0.005 & -0.023$^{*}$ & -0.032$^{*}$ & -0.038$^{*}$ & -0.075$^{*}$ & -0.045 & -0.037$^{*}$ & -0.047$^{*}$ \\
+ & Equal opportunity & 0.007 & -0.035$^{*}$ & -0.059$^{*}$ & -0.093$^{*}$ & -0.154$^{*}$ & -0.097$^{*}$ & -0.051$^{*}$ & -0.097$^{*}$ \\
+ & Equalised odds & -0.004 & -0.027$^{*}$ & -0.050$^{*}$ & -0.080$^{*}$ & -0.164$^{*}$ & -0.089$^{*}$ & -0.043$^{*}$ & -0.090$^{*}$ \\
+ & FPR diff. & -0.004 & -0.015$^{*}$ & -0.022$^{*}$ & -0.026$^{*}$ & -0.019 & -0.022$^{*}$ & -0.025$^{*}$ & -0.022$^{*}$ \\
+ & Precision diff. & -0.006 & -0.012 & -0.003 & -0.005 & -0.070 & -0.043$^{*}$ & -0.003 & -0.044$^{*}$ \\
+ & NPV diff. & -0.002 & -0.011$^{*}$ & -0.013$^{*}$ & -0.017$^{*}$ & -0.069$^{*}$ & -0.040$^{*}$ & -0.019$^{*}$ & -0.040$^{*}$ \\
+\midrule
+HMDA & Accuracy diff. & -0.001 & -0.001 & -0.004 & -0.007 & -0.030$^{*}$ & -0.017$^{*}$ & -0.006 & -0.017$^{*}$ \\
+ & Statistical parity & 0.001 & -0.000 & -0.000 & -0.003 & -0.008 & -0.004 & -0.000 & -0.003 \\
+ & Equal opportunity & 0.001 & -0.001 & -0.000 & 0.000 & 0.001 & -0.000 & 0.001 & -0.000 \\
+ & Equalised odds & -0.000 & -0.000 & -0.001 & -0.000 & -0.019$^{*}$ & -0.004 & -0.006 & -0.006 \\
+ & FPR diff. & 0.000 & -0.001 & -0.002 & -0.001 & -0.018$^{*}$ & -0.000 & -0.005 & -0.001 \\
+ & Precision diff. & -0.000 & -0.002 & -0.003 & -0.005 & -0.018$^{*}$ & -0.011$^{*}$ & -0.003 & -0.011$^{*}$ \\
+ & NPV diff. & 0.000 & -0.003 & -0.005 & -0.004 & -0.025 & -0.016 & -0.006 & -0.017 \\
+\midrule
+LSAC & Accuracy diff. & -0.002 & 0.001 & -0.006 & -0.017 & -0.030$^{*}$ & -0.014 & -0.003 & -0.011 \\
+ & Statistical parity & -0.016 & -0.040$^{*}$ & -0.072$^{*}$ & -0.100$^{*}$ & -0.105$^{*}$ & -0.111$^{*}$ & -0.065$^{*}$ & -0.113$^{*}$ \\
+ & Equal opportunity & -0.005 & -0.027 & -0.047$^{*}$ & -0.068$^{*}$ & -0.051$^{*}$ & -0.074$^{*}$ & -0.043$^{*}$ & -0.072$^{*}$ \\
+ & Equalised odds & -0.010 & -0.045 & -0.093$^{*}$ & -0.141$^{*}$ & -0.168$^{*}$ & -0.180$^{*}$ & -0.072$^{*}$ & -0.178$^{*}$ \\
+ & FPR diff. & -0.014 & -0.045 & -0.093$^{*}$ & -0.141$^{*}$ & -0.168$^{*}$ & -0.180$^{*}$ & -0.072$^{*}$ & -0.178$^{*}$ \\
+ & Precision diff. & -0.004 & -0.009 & -0.021 & -0.043$^{*}$ & -0.073$^{*}$ & -0.043$^{*}$ & -0.019 & -0.042$^{*}$ \\
+ & NPV diff. & 0.005 & -0.011 & -0.014 & -0.017 & -0.163 & -0.020 & -0.012 & -0.018 \\
+\midrule
+TCRED & Accuracy diff. & -0.001 & -0.000 & -0.000 & -0.000 & -0.002 & -0.001 & 0.000 & -0.001 \\
+ & Statistical parity & -0.001 & -0.001 & -0.002 & -0.003 & -0.003 & -0.004$^{*}$ & -0.003 & -0.004$^{*}$ \\
+ & Equal opportunity & -0.001 & 0.001 & -0.001 & -0.003 & -0.003 & -0.002 & -0.001 & -0.002 \\
+ & Equalised odds & -0.001 & -0.001 & -0.002 & -0.003 & -0.004 & -0.004 & -0.002 & -0.004 \\
+ & FPR diff. & -0.000 & -0.001 & -0.001 & -0.001 & -0.000 & -0.000 & -0.001 & -0.000 \\
+ & Precision diff. & 0.000 & -0.002 & 0.001 & 0.000 & -0.002 & -0.001 & 0.001 & -0.001 \\
+ & NPV diff. & 0.001 & -0.001 & -0.000 & -0.001 & -0.004 & -0.002 & -0.001 & -0.002 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Tree setting chosen by the tuning rule (highest out-of-bag accuracy of the standard forest), as the number of the 150 splits per dataset.}
+\label{tab:tuned}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Dataset & No limit & Leaf 5 & Leaf 25 & Leaf 100 & Depth 3 & Depth 5 & Depth 10 & Depth 5, leaf 5 \\
+\midrule
+COMPAS & 0 & 84 & 52 & 6 & 0 & 1 & 1 & 6 \\
+Adult & 0 & 149 & 0 & 0 & 0 & 0 & 1 & 0 \\
+HMDA & 92 & 58 & 0 & 0 & 0 & 0 & 0 & 0 \\
+LSAC & 0 & 3 & 60 & 5 & 0 & 21 & 48 & 13 \\
+TCRED & 0 & 0 & 8 & 41 & 0 & 54 & 12 & 35 \\
+\bottomrule
+\end{tabular}
+\end{table}

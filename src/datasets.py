@@ -142,7 +142,7 @@ class CompasDatasetLoader(DatasetLoader):
         return data_dir / "data_compas.xlsx"
 
     def _load(self, path: Path) -> Dataset:
-        df = pd.read_excel(path)
+        df = pd.read_excel(path, engine="openpyxl")
         X = df.iloc[:, :8].copy()
         X["race"] = X["race"].replace(
             {"Hispanic": "Other", "Asian": "Other", "Native American": "Other"}
